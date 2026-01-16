@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_01_15_061853) do
+ActiveRecord::Schema[7.1].define(version: 2026_01_16_070818) do
   create_table "users", force: :cascade do |t|
     t.string "name"
     t.integer "age"
@@ -18,4 +18,14 @@ ActiveRecord::Schema[7.1].define(version: 2026_01_15_061853) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "weight_histories", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "weight"
+    t.string "memo"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_weight_histories_on_user_id"
+  end
+
+  add_foreign_key "weight_histories", "users"
 end
