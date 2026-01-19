@@ -4,7 +4,23 @@
 
 <div id="weight_histories">
   <% @weight_histories.each do |weight_history| %>
-    <%= render weight_history %>
+    <%# render weight_history %>
+
+    <p>
+      <strong>User</strong>
+      <%= weight_history.user.name %>
+    </p>
+
+    <p>
+      <strong>Weight</strong>
+      <%= weight_history.weight %> kg
+    </p>
+
+    <p>
+      <strong>Memo</strong>
+      <%= weight_history.memo %>
+    </p>
+
     <p>
       <%= link_to "Show this weight history", weight_history %>
     </p>
